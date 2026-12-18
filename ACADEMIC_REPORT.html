@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SSED ESE Set-A Practical Assessment Report</title>
+<style>
+@page { size: A4; margin: 16mm; }
+body { font: 11pt/1.45 Arial, sans-serif; color: #182033; margin: 0; }
+h1, h2, h3 { color: #172554; page-break-after: avoid; }
+h1 { font-size: 24pt; } h2 { font-size: 17pt; border-bottom: 2px solid #dbe3f3; padding-bottom: 5px; }
+h3 { font-size: 13pt; }
+.cover { min-height: 245mm; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.cover table { margin: 20px auto; width: 80%; }
+.page { page-break-before: always; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 9.5pt; }
+th, td { border: 1px solid #aebbd0; padding: 6px; vertical-align: top; }
+th { background: #eaf0fb; text-align: left; }
+code { font-family: Consolas, monospace; background: #f2f4f8; padding: 1px 3px; }
+pre { background: #f2f4f8; border: 1px solid #d8deea; padding: 10px; white-space: pre-wrap; font: 9pt Consolas, monospace; }
+img { display: block; max-width: 100%; max-height: 182mm; margin: 10px auto 18px; border: 1px solid #aebbd0; }
+.result { background: #edf9f0; border-left: 5px solid #238636; padding: 10px; }
+.note { background: #fff8db; border-left: 5px solid #c69000; padding: 10px; }
+a { color: #1155aa; overflow-wrap: anywhere; }
+ul { margin-top: 4px; }
+</style>
+</head>
+<body>
+<section class="cover">
+  <h1>SSED ESE Set-A<br>Complete Practical Assessment Report</h1>
+  <h2>Deployment and Monitoring of an Online Bookstore</h2>
+  <table>
+    <tr><th>Name</th><td>Ankit Kumar Gupta</td></tr>
+    <tr><th>Branch</th><td>B.Tech</td></tr>
+    <tr><th>Set</th><td>A</td></tr>
+    <tr><th>University Roll Number</th><td>202401100300048</td></tr>
+    <tr><th>Date</th><td>18 December 2026</td></tr>
+  </table>
+  <p><strong>Fork:</strong> <a href="https://github.com/ankitgupta56/SSED-ESE-Set-A">github.com/ankitgupta56/SSED-ESE-Set-A</a></p>
+  <p><strong>Pull Request:</strong> <a href="https://github.com/atindeRR/SSED-ESE-Set-A/pull/126">github.com/atindeRR/SSED-ESE-Set-A/pull/126</a></p>
+</section>
+
+<section class="page">
+<h2>1. Aim and Environment</h2>
+<p>The aim was to containerize the supplied React, Node.js/Express and PostgreSQL application; deploy it on Kubernetes; and monitor it with Prometheus and Grafana.</p>
+<table>
+  <tr><th>Component</th><th>Verified environment</th></tr>
+  <tr><td>Container runtime</td><td>Docker Desktop, Docker Engine 29.9.3</td></tr>
+  <tr><td>Kubernetes</td><td>Kind 0.33.0, Kubernetes server 1.37.0</td></tr>
+  <tr><td>Namespace</td><td><code>bookstore</code></td></tr>
+  <tr><td>Application images</td><td><code>ankit5661/bookstore-backend:1.0.0</code><br><code>ankit5661/bookstore-frontend:1.0.0</code></td></tr>
+  <tr><td>Monitoring</td><td>Prometheus 3.2.1 and Grafana 11.5.2</td></tr>
+</table>
+<p>Docker Hub links:</p>
+<ul>
+  <li><a href="https://hub.docker.com/r/ankit5661/bookstore-backend/tags">Backend repository</a></li>
+  <li><a href="https://hub.docker.com/r/ankit5661/bookstore-frontend/tags">Frontend repository</a></li>
+</ul>
+
+<h2>2. Q1 — Containerization and Kubernetes Deployment</h2>
+<h3>Implementation</h3>
+<ul>
+  <li>React frontend uses a multi-stage Node build and Nginx runtime image.</li>
+  <li>Backend uses an optimized Node Alpine image and runs as the non-root <code>node</code> user.</li>
+  <li>PostgreSQL connection information is supplied through environment variables, ConfigMap and a runtime Kubernetes Secret.</li>
+  <li>Runtime passwords were randomly generated and never committed or printed in evidence.</li>
+  <li>Backend and frontend have CPU/memory requests, limits, readiness probes and liveness probes.</li>
+  <li>PostgreSQL uses a 1 Gi ReadWriteOnce PVC.</li>
+</ul>
+</section>
+
+<section class="page">
+<h2>3. Kubernetes Application Evidence</h2>
+<p>The final namespace contained seven Running/Ready Pods with zero restarts: two backend, two frontend, PostgreSQL, Prometheus and Grafana. The PVC was Bound.</p>
+<div class="result"><strong>Functional result:</strong> catalogue GET passed; demo order POST returned HTTP 201; a test record remained after two PostgreSQL Pod replacements. Both backend replicas remained Ready after the second database replacement.</div>
+<img src="artifacts/evidence/16-k8s-book-catalogue.png" alt="Kubernetes bookstore catalogue">
+<p><strong>Figure 1.</strong> Online Bookstore catalogue served from the Kubernetes frontend Service through port-forward.</p>
+<table>
+  <tr><th>Deployment</th><th>Requests</th><th>Limits</th><th>Readiness / Liveness</th></tr>
+  <tr><td>Backend</td><td>100m CPU, 128 MiB</td><td>500m CPU, 256 MiB</td><td><code>/health</code> / <code>/health</code></td></tr>
+  <tr><td>Frontend</td><td>50m CPU, 64 MiB</td><td>200m CPU, 128 MiB</td><td><code>/healthz</code> / <code>/healthz</code></td></tr>
+</table>
+</section>
+
+<section class="page">
+<h2>4. Q2 — Prometheus Target Verification</h2>
+<p>Prometheus was deployed inside the <code>bookstore</code> namespace. Kubernetes service discovery found both backend endpoints. Kubelet cAdvisor was scraped through the Kubernetes API for actual container CPU metrics.</p>
+<img src="artifacts/evidence/17-k8s-prometheus-targets.png" alt="Kubernetes Prometheus targets">
+<p><strong>Figure 2.</strong> Both backend targets and the Kubernetes cAdvisor target are UP with no scrape error.</p>
+<h3>Metrics</h3>
+<p>The backend exposes <code>http_requests_total</code> labelled by method, route and status code, along with default Node.js process metrics.</p>
+</section>
+
+<section class="page">
+<h2>5. Required PromQL Query 1</h2>
+<pre>sum(rate(http_requests_total[5m]))</pre>
+<p>This query calculates the total average HTTP request rate per second during the last five minutes.</p>
+<img src="artifacts/evidence/20-k8s-promql-request-rate.png" alt="PromQL request rate result">
+<p><strong>Recorded verification value:</strong> 0.4016015873 requests/second.</p>
+</section>
+
+<section class="page">
+<h2>6. Required PromQL Query 2</h2>
+<pre>sum by (status_code) (http_requests_total)</pre>
+<p>This query groups cumulative backend requests by HTTP response status code.</p>
+<img src="artifacts/evidence/21-k8s-promql-status-code.png" alt="PromQL status code result">
+<p>The controlled run produced real 200 and 500 series. At the initial verification point, status 200 had 233 requests.</p>
+</section>
+
+<section class="page">
+<h2>7. Required PromQL Query 3</h2>
+<pre>sum(rate(container_cpu_usage_seconds_total{namespace="bookstore", container!="", container!="POD"}[5m]))</pre>
+<p>This query calculates actual CPU cores used by non-infrastructure containers in the <code>bookstore</code> namespace.</p>
+<img src="artifacts/evidence/22-k8s-promql-container-cpu.png" alt="PromQL Kubernetes container CPU result">
+<p><strong>Recorded verification value:</strong> 0.0183028609 cores. Backend-only CPU was 0.0037003244 cores.</p>
+</section>
+
+<section class="page">
+<h2>8. Grafana Dashboard</h2>
+<p>The provisioned dashboard is named <strong>Online Bookstore Monitoring</strong>. It contains four required panels:</p>
+<ol>
+  <li>HTTP Request Rate</li>
+  <li>HTTP Requests by Status Code</li>
+  <li>Backend CPU Usage using Kubernetes cAdvisor data</li>
+  <li>Backend Availability using backend scrape health</li>
+</ol>
+<img src="artifacts/evidence/19-k8s-grafana-dashboard.png" alt="Online Bookstore Monitoring dashboard">
+<p><strong>Figure 6.</strong> All four panels populated from the actual Kubernetes deployment.</p>
+</section>
+
+<section class="page">
+<h2>9. Alerting Demonstration</h2>
+<p>The alert condition calculates the HTTP 5xx percentage and fires when it remains above 5% for two consecutive minutes. A total traffic condition above 0.01 requests/second and <code>clamp_min</code> prevent false alerts during idle periods.</p>
+<div class="result"><strong>Controlled test:</strong> 260/260 HTTP 500 responses completed. Prometheus reported FIRING at 52.44%. Grafana reported the alert active at 55.91% with 1.61 requests/second.</div>
+<img src="artifacts/evidence/18-k8s-alert-firing.png" alt="Kubernetes alert firing">
+<p><strong>Figure 7.</strong> Genuine FIRING state for <code>BookstoreHigh5xxErrorRate</code>.</p>
+</section>
+
+<section class="page">
+<h2>10. Requirement-wise Audit</h2>
+<table>
+  <tr><th>Practical</th><th>Requirement</th><th>Marks</th><th>Actual status</th></tr>
+  <tr><td>Q1</td><td>Dockerfiles/builds</td><td>6</td><td>Implemented and built</td></tr>
+  <tr><td>Q1</td><td>Registry tags/push</td><td>4</td><td>Public Docker Hub tags verified</td></tr>
+  <tr><td>Q1</td><td>Namespace, Deployments, Services</td><td>10</td><td>Running/Ready</td></tr>
+  <tr><td>Q1</td><td>ConfigMap and Secret</td><td>4</td><td>Verified; values redacted</td></tr>
+  <tr><td>Q1</td><td>PVC and persistence</td><td>4</td><td>Bound; replacement test passed</td></tr>
+  <tr><td>Q1</td><td>Ingress/fallback connectivity</td><td>4</td><td>Ingress manifest plus permitted port-forward</td></tr>
+  <tr><td>Q1</td><td>Resources and probes</td><td>4</td><td>Verified live</td></tr>
+  <tr><td>Q1</td><td>Demonstration/evidence</td><td>4</td><td>Catalogue, order and persistence passed</td></tr>
+  <tr><td>Q1</td><td>Documentation</td><td>4</td><td>Complete; fork and PR open</td></tr>
+  <tr><td>Q2</td><td>Metrics instrumentation</td><td>6</td><td>Verified live</td></tr>
+  <tr><td>Q2</td><td>Prometheus target</td><td>6</td><td>All required targets UP</td></tr>
+  <tr><td>Q2</td><td>Three PromQL queries</td><td>8</td><td>Actual results and screenshots</td></tr>
+  <tr><td>Q2</td><td>Grafana dashboard</td><td>15</td><td>Four populated panels</td></tr>
+  <tr><td>Q2</td><td>Alerting</td><td>10</td><td>Prometheus FIRING; Grafana active</td></tr>
+  <tr><td>Q2</td><td>Documentation/evidence</td><td>5</td><td>Complete</td></tr>
+</table>
+<div class="note"><strong>Score note:</strong> the upstream repository contains no official automated verifier. This report records implementation and actual verification status, not an evaluator-awarded score.</div>
+
+<h2>11. Result</h2>
+<p>The Online Bookstore was successfully containerized, pushed to Docker Hub, deployed on Kubernetes with persistent PostgreSQL storage, monitored by in-cluster Prometheus and Grafana, and protected by a verified 5xx alert. The mandatory GitHub fork and Pull Request are available at the links on the cover page.</p>
+</section>
+</body>
+</html>

@@ -15,7 +15,7 @@ Roll number: 202401100300048
 | Q1 | Ingress/NodePort and connectivity | 4 | Complete | Port-forward fallback passed | `k8s/07-ingress.yaml`, `artifacts/evidence/16-k8s-book-catalogue.png` | Kind has no Ingress controller |
 | Q1 | Resource limits and health probes | 4 | Complete | Verified live | `k8s/05-backend.yaml`, `k8s/06-frontend.yaml` | None |
 | Q1 | Demonstration and deployment evidence | 4 | Complete | Catalogue/order/persistence passed | `artifacts/evidence/16-k8s-book-catalogue.png`, Kubernetes evidence | None |
-| Q1 | Documentation and submission quality | 4 | Complete | Reviewed | `README.md`, this checklist | PR awaits confirmation |
+| Q1 | Documentation and submission quality | 4 | Complete | Fork pushed and PR open | `README.md`, this checklist | None |
 | Q2 | Metrics endpoint and instrumentation | 6 | Complete | Passed locally | `backend/src/server.js`, `artifacts/execution/live-verification.txt` | None |
 | Q2 | Prometheus scrape and target | 6 | Complete | Target UP | `prometheus/prometheus.yml`, `artifacts/execution/live-verification.txt` | None |
 | Q2 | PromQL queries and interpretation | 8 | Complete | All three return Kubernetes data | `README.md`, `EXECUTION_REPORT.md`, Kubernetes evidence | None |

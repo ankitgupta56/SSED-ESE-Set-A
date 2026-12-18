@@ -32,6 +32,8 @@ Docker Hub images:
 
 GitHub fork: <https://github.com/ankitgupta56/SSED-ESE-Set-A>
 
+Mandatory Pull Request: <https://github.com/atindeRR/SSED-ESE-Set-A/pull/126>
+
 Test a demo order:
 
 ```bash
@@ -89,6 +91,15 @@ kubectl port-forward -n bookstore service/grafana 13001:3000
 ```
 
 Kind has no Ingress controller by default, so port-forward was used as the permitted fallback. Full verification commands and evidence names are in `SCREENSHOT_CHECKLIST.md`.
+
+## Final assessment documents
+
+- Academic PDF report: `SSED-ESE-Set-A-202401100300048-Report.pdf`
+- Execution report: `EXECUTION_REPORT.md`
+- Requirement audit: `MASTER_CHECKLIST.md`
+- Screenshot checklist: `SCREENSHOT_CHECKLIST.md`
+- Viva preparation: `VIVA_PREPARATION.md`
+- Genuine evidence: `artifacts/`
 
 ## Task: Deployment of Fullstack Applications in Kubernetes
 

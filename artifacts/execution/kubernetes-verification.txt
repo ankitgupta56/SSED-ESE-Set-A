@@ -62,5 +62,5 @@ Grafana alert instance: active, 55.91% 5xx, 1.61 requests/second
 
 SOURCE CONTROL
 Fork: https://github.com/ankitgupta56/SSED-ESE-Set-A
-Pull Request: pending student confirmation before creation
+Pull Request: https://github.com/atindeRR/SSED-ESE-Set-A/pull/126 (OPEN)
 Official verifier: not present in upstream repository; no official score claimed

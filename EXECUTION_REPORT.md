@@ -64,7 +64,8 @@ Evidence is stored in `artifacts/evidence/16-k8s-book-catalogue.png` through `22
 - Backend image: `ankit5661/bookstore-backend:1.0.0`, digest `sha256:bcef87e389ba3f2793ce9910346b872470fee18dee365959700d618d220b0581`.
 - Frontend image: `ankit5661/bookstore-frontend:1.0.0`, digest `sha256:9dee9f90d58f84f487d36fddc763c215caf69a118608128ef8fd0dbc45856801`.
 - Fork: `https://github.com/ankitgupta56/SSED-ESE-Set-A`.
-- Pull Request: pending student confirmation before creation.
+- Pull Request: `https://github.com/atindeRR/SSED-ESE-Set-A/pull/126` (OPEN).
+- Academic PDF report: `SSED-ESE-Set-A-202401100300048-Report.pdf`.
 
 ## PromQL interpretation
 
