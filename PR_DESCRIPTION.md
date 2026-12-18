@@ -1,9 +1,13 @@
 ## SSED ESE Set-A Submission
 
-**Student:** Ankit Kumar Gupta  
-**University Roll Number:** 202401100300048  
-**Branch:** B.Tech  
-**Set:** A
+| Student detail | Value |
+|---|---|
+| Name | Ankit Kumar Gupta |
+| University Roll Number | 202401100300048 |
+| Branch | CSE (AI) |
+| Section | A |
+| Set | A |
+| Date | 18 December 2026 |
 
 ### Deployment details
 

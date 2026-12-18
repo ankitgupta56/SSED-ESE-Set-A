@@ -1,9 +1,13 @@
 # SSED ESE Set-A Master Checklist
 
-Student: Ankit Kumar Gupta  
-Branch: B.Tech  
-Set: A  
-Roll number: 202401100300048
+| Student detail | Value |
+|---|---|
+| Name | Ankit Kumar Gupta |
+| Branch | CSE (AI) |
+| Section | A |
+| Set | A |
+| University Roll Number | 202401100300048 |
+| Date | 18 December 2026 |
 
 | Practical | Requirement | Maximum Marks | Implementation Status | Verification Status | Evidence Location | Remaining Issue |
 |---|---|---:|---|---|---|---|
@@ -23,5 +27,3 @@ Roll number: 202401100300048
 | Q2 | Alert rule and demonstration | 10 | Complete | Kubernetes Prometheus firing; Grafana active | `k8s/10-grafana.yaml`, `artifacts/evidence/18-k8s-alert-firing.png` | None |
 | Q2 | Documentation and evidence | 5 | Complete | Genuine evidence captured | `README.md`, `SCREENSHOT_CHECKLIST.md`, `artifacts/` | None |
 | | **Total** | **100** | | | | |
-
-This is a project audit checklist, not an official score. The repository contains no official verifier or grading script.

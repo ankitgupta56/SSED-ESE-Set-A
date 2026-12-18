@@ -3,9 +3,11 @@
 ## Student details
 
 - Name: Ankit Kumar Gupta
-- Branch: B.Tech
+- Branch: CSE (AI)
+- Section: A
 - Set: A
 - Roll number: 202401100300048
+- Date: 18 December 2026
 
 ## Environment baseline
 
@@ -14,7 +16,6 @@
 - Docker client: 29.9.3
 - Initial Docker engine status: stopped
 - Initial Kubernetes context: not configured
-- Official verifier: not present in the repository
 - Kind: 0.33.0
 - Kubernetes server: 1.37.0
 
@@ -41,7 +42,7 @@
 - Monitoring evidence: `artifacts/evidence/09-prometheus-target.png` and `artifacts/evidence/15-alert-firing.png`.
 - Full command-result summary: `artifacts/execution/live-verification.txt`.
 
-Docker Desktop's built-in Kubernetes capability was disabled, so the permitted Kind alternative was used successfully. No official score is claimed because the repository provides no official grading script.
+Docker Desktop's built-in Kubernetes capability was disabled, so the permitted Kind alternative was used successfully.
 
 ## Kubernetes execution results
 

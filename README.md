@@ -5,9 +5,11 @@
 | Field | Value |
 |---|---|
 | Name | Ankit Kumar Gupta |
-| Branch | B.Tech |
+| Branch | CSE (AI) |
+| Section | A |
 | Set | A |
 | University Roll Number | 202401100300048 |
+| Date | 18 December 2026 |
 
 ## Quick start and URLs
 

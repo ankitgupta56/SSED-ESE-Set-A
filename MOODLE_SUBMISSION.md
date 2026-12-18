@@ -6,8 +6,10 @@ Submit under the **SSED ESE Set-A** assignment using these exact details.
 
 - Student name: Ankit Kumar Gupta
 - University roll number: 202401100300048
-- Branch: B.Tech
+- Branch: CSE (AI)
+- Section: A
 - Set: A
+- Date: 18 December 2026
 - Fork URL: https://github.com/ankitgupta56/SSED-ESE-Set-A
 - Mandatory Pull Request URL: https://github.com/atindeRR/SSED-ESE-Set-A/pull/126
 - Backend image: https://hub.docker.com/r/ankit5661/bookstore-backend/tags
