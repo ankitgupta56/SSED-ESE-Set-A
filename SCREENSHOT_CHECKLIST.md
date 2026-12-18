@@ -26,6 +26,7 @@ Genuine captures are saved under `artifacts/evidence/`. Kubernetes execution out
 | `20-k8s-promql-request-rate.png` | Required request-rate PromQL | Live Kubernetes request rate | Q2 query 1 |
 | `21-k8s-promql-status-code.png` | Required status-code PromQL | Live counts grouped by status | Q2 query 2 |
 | `22-k8s-promql-container-cpu.png` | Required namespace CPU PromQL | Live cAdvisor container CPU result | Q2 query 3 |
+| `23-k8s-grafana-alert-rule.png` | In-cluster Grafana Alerting page | Provisioned Grafana and Prometheus alert rules | Q2 alert configuration |
 
 Controlled alert traffic (PowerShell):
 
